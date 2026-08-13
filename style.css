@@ -1,0 +1,724 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family: Tahoma, Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #fff1d7,
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 80% 30%,
+            #f3d0a5,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #efd0a8,
+            #98544c,
+            #d3a069
+        );
+
+    color: #6e1e2b;
+}
+
+
+/* =====================================
+   START SCREEN
+===================================== */
+
+.start-screen {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #400a14,
+            #781e2c,
+            #3c0912
+        );
+
+    transition:
+        opacity .7s ease,
+        visibility .7s ease;
+}
+
+
+.start-screen.hide {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+.start-card {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 40px 22px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        #d7aa62;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #751e2c,
+            #450b15
+        );
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.5);
+
+    color: #f8dca7;
+}
+
+
+.start-heart {
+    font-size: 55px;
+
+    color: #f2cb7c;
+
+    margin-bottom: 15px;
+}
+
+
+.start-card h1 {
+    font-size: 28px;
+
+    margin-bottom: 12px;
+}
+
+
+.start-card p {
+    font-size: 16px;
+
+    margin-bottom: 25px;
+}
+
+
+#startButton {
+    width: 100%;
+
+    max-width: 300px;
+
+    padding: 15px 20px;
+
+    border:
+        2px solid
+        #d9ad65;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #a03947,
+            #5a101b
+        );
+
+    color: #ffe2a9;
+
+    font-size: 17px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+#startButton:active {
+    transform: scale(.96);
+}
+
+
+/* =====================================
+   PAGE
+===================================== */
+
+.page {
+    min-height: 100vh;
+
+    opacity: 0;
+
+    transition: opacity .8s ease;
+}
+
+
+.page.show {
+    opacity: 1;
+}
+
+
+/* =====================================
+   FLOWERS
+===================================== */
+
+.flower {
+    position: fixed;
+
+    z-index: 0;
+
+    font-size: 55px;
+
+    filter:
+        drop-shadow(
+            0 7px 10px
+            rgba(60,0,0,.4)
+        );
+
+    pointer-events: none;
+}
+
+
+.flower-one {
+    top: 5px;
+    left: 5px;
+}
+
+
+.flower-two {
+    top: 5px;
+    right: 5px;
+}
+
+
+.flower-three {
+    bottom: 5px;
+    left: 5px;
+}
+
+
+.flower-four {
+    bottom: 5px;
+    right: 5px;
+}
+
+
+/* =====================================
+   TITLE
+===================================== */
+
+.title {
+    text-align: center;
+
+    padding:
+        35px
+        20px
+        0;
+}
+
+
+.title h1 {
+    color: #701d2b;
+
+    font-size:
+        clamp(
+            27px,
+            7vw,
+            50px
+        );
+
+    text-shadow:
+        0 2px 3px #fff;
+}
+
+
+.heart-line {
+    margin-top: 10px;
+
+    font-size: 22px;
+
+    color: #7b202d;
+}
+
+
+/* =====================================
+   SCENE
+===================================== */
+
+.scene {
+    width: 92%;
+
+    max-width: 620px;
+
+    height: 440px;
+
+    margin:
+        45px auto
+        15px;
+
+    position: relative;
+
+    perspective: 1200px;
+}
+
+
+/* =====================================
+   ENVELOPE
+===================================== */
+
+.envelope {
+    position: absolute;
+
+    width: 100%;
+
+    height: 270px;
+
+    bottom: 0;
+
+    cursor: pointer;
+
+    transform-style: preserve-3d;
+}
+
+
+/* =====================================
+   LETTER
+===================================== */
+
+.letter {
+    position: absolute;
+
+    width: 90%;
+
+    left: 5%;
+
+    height: 330px;
+
+    bottom: 10px;
+
+    padding:
+        28px 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff0d2,
+            #ecd2a9
+        );
+
+    border:
+        1px solid
+        #c79a5e;
+
+    box-shadow:
+        0 15px 30px
+        rgba(60,20,0,.35);
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    z-index: 2;
+
+    transition:
+        bottom 1s ease,
+        transform 1s ease;
+}
+
+
+.letter h2 {
+    color: #752330;
+
+    font-size: 22px;
+
+    margin-bottom: 10px;
+}
+
+
+.mini-heart {
+    color: #85232f;
+
+    margin-bottom: 12px;
+
+    font-size: 22px;
+}
+
+
+.message {
+    color: #63302f;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+}
+
+
+.message p {
+    margin-bottom: 14px;
+}
+
+
+.bottom-hearts {
+    color: #7c202c;
+
+    font-size: 20px;
+
+    padding-bottom: 15px;
+}
+
+
+/* =====================================
+   ENVELOPE BODY
+===================================== */
+
+.envelope-body {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #7c202d,
+            #3d0b14
+        );
+
+    border:
+        2px solid
+        #c99b55;
+
+    box-shadow:
+        0 25px 40px
+        rgba(50,0,0,.45);
+
+    z-index: 5;
+}
+
+
+.left-fold {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top:
+        135px solid transparent;
+
+    border-left:
+        50vw solid
+        rgba(93,15,27,.8);
+}
+
+
+.right-fold {
+    position: absolute;
+
+    bottom: 0;
+    right: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top:
+        135px solid transparent;
+
+    border-right:
+        50vw solid
+        rgba(93,15,27,.8);
+}
+
+
+.bottom-fold {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left:
+        46vw solid transparent;
+
+    border-right:
+        46vw solid transparent;
+
+    border-bottom:
+        150px solid
+        #641522;
+}
+
+
+/* =====================================
+   FLAP
+===================================== */
+
+.flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 150px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #902a38,
+            #480d17
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 100%
+        );
+
+    border-top:
+        2px solid
+        #d5a55d;
+
+    transform-origin: top;
+
+    transition:
+        transform 1s ease;
+
+    z-index: 8;
+}
+
+
+/* =====================================
+   SEAL
+===================================== */
+
+.seal {
+    position: absolute;
+
+    width: 72px;
+    height: 72px;
+
+    left: 50%;
+    top: 48%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #8c2735,
+            #410a14
+        );
+
+    border:
+        4px solid
+        #aa4d4d;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #f5d58f;
+
+    font-size: 38px;
+
+    z-index: 12;
+
+    transition: .7s ease;
+}
+
+
+/* =====================================
+   OPEN
+===================================== */
+
+.envelope.open .flap {
+    transform:
+        rotateX(180deg);
+
+    z-index: 1;
+}
+
+
+.envelope.open .letter {
+    bottom: 115px;
+
+    transform:
+        translateY(-55px);
+
+    z-index: 10;
+}
+
+
+.envelope.open .seal {
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.2);
+}
+
+
+/* =====================================
+   INSTRUCTION
+===================================== */
+
+.instruction {
+    text-align: center;
+
+    color: #6e1f29;
+
+    font-size: 15px;
+
+    margin-bottom: 40px;
+}
+
+
+/* =====================================
+   MUSIC
+===================================== */
+
+.music-button {
+    position: fixed;
+
+    top: 15px;
+    left: 15px;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+
+    border:
+        2px solid
+        #d8ac63;
+
+    background:
+        linear-gradient(
+            145deg,
+            #7d2330,
+            #3f0c15
+        );
+
+    color: #f9d994;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.music-button.playing {
+    animation:
+        musicPulse 1.2s infinite;
+}
+
+
+@keyframes musicPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 0
+            rgba(255,210,130,.5);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 12px
+            rgba(255,210,130,0);
+    }
+}
+
+
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media (max-width: 380px) {
+
+    .title h1 {
+        font-size: 24px;
+    }
+
+
+    .scene {
+        height: 420px;
+    }
+
+
+    .envelope {
+        height: 245px;
+    }
+
+
+    .letter {
+        height: 310px;
+
+        padding:
+            25px 15px;
+    }
+
+
+    .message {
+        font-size: 13px;
+
+        line-height: 1.8;
+    }
+
+
+    .seal {
+        width: 65px;
+        height: 65px;
+    }
+}
